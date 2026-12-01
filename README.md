@@ -118,7 +118,6 @@ https://obitoquilt.github.io/rulebox/shadowrocket-rules/nodnsleak.ini
 ## Shadowrocket 配置行为
 
 - Tailscale 地址范围：匹配 `fd7a:115c:a1e0::/48` 与 `100.64.0.0/10` 后交给 `TAILSCALE` 策略；`100.64.0.0/10` 不再通过 `tun-excluded-routes` 提前绕过规则匹配
-- Shadowrocket 专用直连与广告拦截规则分别保存在 `shadowrocket-rules/ShadowrocketDirect.list` 和 `shadowrocket-rules/ShadowrocketReject.list`，不接入 Stash
 - 局域网、中国域名与中国 IP：`DIRECT`
 - 常见广告规则：`REJECT`
 - 其他流量：`PROXY`，使用 Shadowrocket 当前选中的节点
