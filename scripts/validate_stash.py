@@ -150,10 +150,10 @@ def validate_config(config):
                 f"https://raw.githubusercontent.com/obitoquilt/rulebox/refs/heads/main/Clash/{filename}",
                 f"Must reuse shared rule source: {name}")
     shadowrocket = (ROOT / "shadowrocket-rules/nodnsleak.ini").read_text(encoding="utf-8")
-    original_sources = {line.split(",")[1] for line in shadowrocket.splitlines()
-                        if line.startswith("RULE-SET,")}
-    require(original_sources <= {provider["url"] for provider in providers.values()},
-            "A Shadowrocket rule source is missing from Stash")
+    shared_sources = {line.split(",")[1] for line in shadowrocket.splitlines()
+                      if line.startswith("RULE-SET,") and "/Clash/" in line.split(",")[1]}
+    require(shared_sources <= {provider["url"] for provider in providers.values()},
+            "A shared Shadowrocket rule source is missing from Stash")
 
     rules = config["rules"]
     require(rules[-1] == "MATCH,漏网之鱼", "MATCH,漏网之鱼 must be last")

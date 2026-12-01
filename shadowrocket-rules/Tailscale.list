@@ -1,0 +1,4 @@
+# Shadowrocket 专用 Tailscale 规则
+# 按小火箭规则编辑器可选类型，IPv4 与 IPv6 地址范围统一写为 IP-CIDR。
+IP-CIDR,fd7a:115c:a1e0::/48,no-resolve
+IP-CIDR,100.64.0.0/10,no-resolve

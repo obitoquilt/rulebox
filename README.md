@@ -117,6 +117,8 @@ https://obitoquilt.github.io/rulebox/shadowrocket-rules/nodnsleak.ini
 
 ## Shadowrocket 配置行为
 
+- Tailscale 地址范围：匹配 `fd7a:115c:a1e0::/48` 与 `100.64.0.0/10` 后交给 `TAILSCALE` 策略；`100.64.0.0/10` 不再通过 `tun-excluded-routes` 提前绕过规则匹配
+- Shadowrocket 专用直连与广告拦截规则分别保存在 `shadowrocket-rules/ShadowrocketDirect.list` 和 `shadowrocket-rules/ShadowrocketReject.list`，不接入 Stash
 - 局域网、中国域名与中国 IP：`DIRECT`
 - 常见广告规则：`REJECT`
 - 其他流量：`PROXY`，使用 Shadowrocket 当前选中的节点
@@ -124,6 +126,7 @@ https://obitoquilt.github.io/rulebox/shadowrocket-rules/nodnsleak.ini
 - IPv6：默认关闭，减少双栈环境中的旁路风险
 
 配置文件不包含任何代理节点、订阅密钥或其他凭据。节点仍然在 Shadowrocket 中单独管理。
+`TAILSCALE` 是配置引用的命名策略；使用前需确认 Shadowrocket 中已有同名节点或策略，否则 Tailscale 规则没有可用的出站目标。当前配置仍设置 `ipv6 = false`，因此 `fd7a:115c:a1e0::/48` 的实际接管结果需在设备上验证。
 
 ## DNS 与 WebRTC 泄露检测
 

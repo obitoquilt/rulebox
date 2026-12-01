@@ -1,16 +1,18 @@
 # Stash 与 Shadowrocket 配置对照
 
-核对日期：2026-10-09。对照仓库中的 `stash-rules/config.yaml` 与 `shadowrocket-rules/nodnsleak.ini`，包含远端提交 `2a0c378` 的自定义代理、直连和香港银行更新。这是文件和公开规则源的静态核对，没有在两款客户端上执行实机测试。此次新增的 IPv6 / STUN 规则仅写入 Stash，未额外修改 Shadowrocket 配置。
+核对日期：2026-12-01。对照仓库中的 `stash-rules/config.yaml` 与 `shadowrocket-rules/nodnsleak.ini`。这是文件和公开规则源的静态核对，没有在两款客户端上执行实机测试。Stash 的 IPv6 / STUN 规则保持不变；Shadowrocket 另有三个客户端专用规则源，不接入 Stash。
 
 ## 分流规则
 
-Shadowrocket 的 **14 个 RULE-SET URL 在 Stash 中全部保留**，没有丢失规则源。Stash 新增 CustomAI、TikTok、YouTube、Telegram 四个规则源，共 18 个。CustomAI 整合了 OpenAI、Claude、Google AI 规则，来源与范围见 [AI 规则说明](ai-rule-sources.md)。
+Shadowrocket 与 Stash 共用的 **14 个 RULE-SET URL 在 Stash 中全部保留**，没有丢失共享规则源。Shadowrocket 另有 Tailscale、专用直连、专用拒绝三个规则源；Stash 不引用它们。Stash 新增 CustomAI、TikTok、YouTube、Telegram 四个规则源，共 18 个。CustomAI 整合了 OpenAI、Claude、Google AI 规则，来源与范围见 [AI 规则说明](ai-rule-sources.md)。
 
 | 项目 | Shadowrocket | Stash | 影响 |
 | --- | --- | --- | --- |
+| Tailscale | 两个专用网段优先交给 `TAILSCALE`；`100.64.0.0/10` 已从 TUN 排除列表移除 | 未新增对应规则或策略 | 仅改变 Shadowrocket；同名出站必须在客户端中存在，IPv6 仍受 Shadowrocket 的全局关闭设置影响 |
 | IPv6 | `ipv6 = false`、`prefer-ipv6 = false` | 首条 `IP-CIDR6,::/0,REJECT,no-resolve` | 拦截已识别的 IPv6 目标，不等价于禁用系统/远端出口 IPv6，也不强制域名解析仅返回 IPv4 |
 | STUN | 没有显式协议拦截 | 第二条 `PROTOCOL,STUN,REJECT,no-track` | Stash 新增限制，可能影响通话和 P2P；隐藏连接记录不代表没有拦截 |
-| 自定义拒绝/直连 | 固定 `REJECT` / `DIRECT` | 同源、同策略 | Stash 中仍排在服务分类之前，但受前置 IPv6/STUN 拦截约束 |
+| 共享自定义拒绝/直连 | 固定 `REJECT` / `DIRECT` | 同源、同策略 | Stash 中仍排在服务分类之前，但受前置 IPv6/STUN 拦截约束 |
+| Shadowrocket 专用拒绝/直连 | 新增的广告域名固定 `REJECT`，银行、物流、支付和字节系域名固定 `DIRECT` | 不接入 | 只改变 Shadowrocket 分流，避免借由共享列表影响 Stash |
 | 自定义代理 | `CustomProxy.list` → `PROXY`，位于拒绝之后、直连之前 | 同一列表 → 节点选择，保持相对优先级 | `skytigris.cn` 明确走代理，仍受前置 IPv6/STUN 拦截约束 |
 | 香港银行、Apple、Microsoft | 固定 `DIRECT` | 各自策略组默认 `DIRECT` | 切换策略组后才改变出口；域名命中不代表某个 App 全部请求都归该组 |
 | 局域网规则位置 | Apple、Microsoft 之后 | Apple、Microsoft 之前 | 优先识别局域网，TUN 接管方式仍与 Shadowrocket 不同 |
