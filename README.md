@@ -75,3 +75,11 @@ Stash 的服务策略可选直连、节点选择或地区组。香港、台湾�
 - [Stash 与 Shadowrocket 配置对照](docs/stash-shadowrocket-differences.md)
 - [AI 规则来源与覆盖范围](docs/ai-rule-sources.md)
 - [DNS、IPv6、STUN 与重写](docs/dns.md)
+
+## 许可证
+
+Rulebox 的原创配置、规则、脚本和文档采用 [GNU GPL 第 3 版](LICENSE)（`GPL-3.0-only`），仅限第 3 版。第三方内容保留各自的版权和许可条款。
+
+- [CustomAI.list](Clash/CustomAI.list) 同样采用 `GPL-3.0-only`，随附 [许可证副本](Clash/LICENSE.CustomAI)。来源与修改记录见 [AI 规则说明](docs/ai-rule-sources.md)。
+- [HKBank.list](Clash/HKBank.list) 参考 [Bwy999/Surge](https://github.com/Bwy999/Surge#license)，上游声明采用 MIT 许可。
+- [Shadowrocket 配置](shadowrocket-rules/nodnsleak.ini) 参考了 [nodnsleak-pk.ini](https://cf.buliang0.cf/shadowrocket-rules/nodnsleak-pk.ini)。原文件未注明许可证，本仓库的 GPL 授权不涵盖其中的第三方内容。
