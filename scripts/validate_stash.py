@@ -63,7 +63,9 @@ def read_yaml(path):
 
 def validate_config(config):
     require(config.get("mode") == "rule", "Stash must use rule mode")
-    require(not config.get("proxies") and not config.get("proxy-providers"),
+    require(config.get("proxies") == [{"name": "TAILSCALE", "type": "tailscale"}],
+            "Only the built-in TAILSCALE node without credentials or extra options is allowed")
+    require(not config.get("proxy-providers"),
             "Keep node credentials in a private local override")
     dns = config["dns"]
     for key in ("default-nameserver", "nameserver", "proxy-server-nameserver"):

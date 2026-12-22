@@ -1,6 +1,6 @@
 # Stash 与 Shadowrocket 配置对照
 
-核对日期：2026-12-01。对照仓库中的 `stash-rules/config.yaml` 与 `shadowrocket-rules/nodnsleak.ini`。这是文件和公开规则源的静态核对，没有在两款客户端上执行实机测试。Stash 的 IPv6 / STUN 规则保持不变；Shadowrocket 另有一个 Tailscale 规则源，不接入 Stash。
+对照仓库中的 `stash-rules/config.yaml` 与 `shadowrocket-rules/nodnsleak.ini`。这是文件和公开规则源的静态核对，没有在两款客户端上执行实机测试。Stash 的 IPv6 / STUN 规则保持不变；Shadowrocket 另有一个 Tailscale 规则源，不接入 Stash。
 
 ## 分流规则
 
@@ -8,7 +8,7 @@ Shadowrocket 与 Stash 共用的 **14 个 RULE-SET URL 在 Stash 中全部保留
 
 | 项目 | Shadowrocket | Stash | 影响 |
 | --- | --- | --- | --- |
-| Tailscale | 两个专用网段优先交给 `TAILSCALE`；`100.64.0.0/10` 已从 TUN 排除列表移除 | 未新增对应规则或策略 | 仅改变 Shadowrocket；同名出站必须在客户端中存在，IPv6 仍受 Shadowrocket 的全局关闭设置影响 |
+| Tailscale | 两个专用网段优先交给 `TAILSCALE`；`100.64.0.0/10` 已从 TUN 排除列表移除 | 内置 `TAILSCALE` 节点运行后，自动路由设备 IP 和 MagicDNS 域名 | 小火箭需提供同名出站。Stash 自动路由先于 `rules`，无需匹配整个网段 |
 | IPv6 | `ipv6 = false`、`prefer-ipv6 = false` | 首条 `IP-CIDR6,::/0,REJECT,no-resolve` | 拦截已识别的 IPv6 目标，不等价于禁用系统/远端出口 IPv6，也不强制域名解析仅返回 IPv4 |
 | STUN | 没有显式协议拦截 | 第二条 `PROTOCOL,STUN,REJECT,no-track` | Stash 新增限制，可能影响通话和 P2P；隐藏连接记录不代表没有拦截 |
 | 共享自定义拒绝/直连 | 固定 `REJECT` / `DIRECT` | 同源、同策略 | Stash 中仍排在服务分类之前，但受前置 IPv6/STUN 拦截约束 |
