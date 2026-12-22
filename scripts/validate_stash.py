@@ -274,6 +274,7 @@ def validate_ai_rules(rules):
                  "tenant.openaiassets.blob.core.windows.net",
                  "tenant.generativelanguage.googleapis.com",
                  "www.apple.com", "openai-lookalike.invalid", "colab-lookalike.invalid",
+                 "notclaude.app", "nothcaptcha.com", "hcaptcha.com.example.org",
                  "kimi.com", "deepseek.com", "crixet.com", "chatgpt.site"):
         require(not any(matches(rule, host) for rule in rules), f"AI overmatches: {host}")
 
@@ -288,7 +289,10 @@ def check_routes(config, rule_sets, online):
                                "humb.apple.com", "openaiapi-site.azureedge.net",
                                "openaiassets.blob.core.windows.net", "claude.ai",
                                "api.anthropic.com", "claudeusercontent.com",
-                               "claudemcpcontent.com", "gemini.google.com",
+                               "claudemcpcontent.com", "claude.app", "test.livepreview.claude.app",
+                               "claude.new", "claude.site", "claudepages.dev", "ant.dev",
+                               "anthropic.team", "antspace.dev", "hcaptcha.com", "js.hcaptcha.com",
+                               "gemini.google.com",
                                "generativelanguage.googleapis.com", "aistudio.google.com",
                                "notebooklm.google.com", "colab.research.google.com"), "AI 服务"))
     if online:

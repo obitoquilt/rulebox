@@ -32,7 +32,7 @@ Tailscale 地址范围：匹配 `fd7a:115c:a1e0::/48` 与 `100.64.0.0/10` 后交
 
 在 `rules` 内，IPv6 / STUN 拦截优先于其他分流规则，因此即使目标在直连列表或局域网范围，也不会跳过这两项检查。AI 规则放在 Apple、Microsoft 通用规则之前，让 `humb.apple.com` 和列出的 Azure 依赖跟随 AI 出口。自定义直连优先级高于服务分类，因此 Kimi、DeepSeek 等现有直连例外不受 AI 策略组切换影响。将“广告拦截”切为 `DIRECT` 只影响通用广告规则，不会解除 `CustomReject.list` 的明确拒绝。
 
-四个原有自定义列表继续与 Shadowrocket 共用。Stash 新增 [`CustomAI.list`](../Clash/CustomAI.list)，整合 MetaCubeX 的三个 AI 列表，并根据官方网络说明补充具体依赖；当前 87 条规则，覆盖范围、共享主机取舍和来源见 [AI 规则说明](ai-rule-sources.md)。其余规则引用 ACL4SSR。Stash 规则集更新间隔为 24 小时；AI 列表由本仓库整理维护，不会自动合并上游更新。
+四个原有自定义列表继续与 Shadowrocket 共用。Stash 新增 [`CustomAI.list`](../Clash/CustomAI.list)，整合 MetaCubeX 的三个 AI 列表，并根据官方网络说明补充具体依赖；当前 95 条规则，覆盖范围、共享主机取舍和来源见 [AI 规则说明](ai-rule-sources.md)。其余规则引用 ACL4SSR。Stash 规则集更新间隔为 24 小时；AI 列表由本仓库整理维护，不会自动合并上游更新。
 
 `CustomProxy.list` 中的 `skytigris.cn` 跟随“节点选择”；`CustomDirect.list` 中的 `ytimg.com` 仍直连，不受 YouTube 策略组切换影响。共享 CDN、验证或统计主机可能被多个服务使用，实际分组以规则命中为准。其他流媒体没有单独分类，最终按剩余规则或“漏网之鱼”处理。
 

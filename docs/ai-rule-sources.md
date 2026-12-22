@@ -4,13 +4,17 @@
 
 ## 来源
 
-整理日期：2026-10-09。共 87 条去重规则：OpenAI / ChatGPT / Sora 18 条、ChatGPT 共享依赖精确主机 13 条、Anthropic / Claude 9 条、Google AI 46 条、Colab 精确入口 1 条。
+整理日期：2026-12-22。共 95 条去重规则：OpenAI / ChatGPT / Sora 18 条、ChatGPT 共享依赖精确主机 13 条、Anthropic / Claude 16 条、共享验证服务 hCaptcha 1 条、Google AI 46 条、Colab 精确入口 1 条。
 
-主要整合 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 的以下三个列表。采用数据提交 `ad2798bba7340c09298f364bebedebbfa4398f5b`，便于复查，不在客户端直接跟随该分支：
+主要整合 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 的以下三个列表。初版采用数据提交 `ad2798bba7340c09298f364bebedebbfa4398f5b`，便于复查，不在客户端直接跟随该分支：
 
 - [openai.list](https://github.com/MetaCubeX/meta-rules-dat/blob/ad2798bba7340c09298f364bebedebbfa4398f5b/geo/geosite/openai.list)
 - [anthropic.list](https://github.com/MetaCubeX/meta-rules-dat/blob/ad2798bba7340c09298f364bebedebbfa4398f5b/geo/geosite/anthropic.list)
 - [google-gemini.list](https://github.com/MetaCubeX/meta-rules-dat/blob/ad2798bba7340c09298f364bebedebbfa4398f5b/geo/geosite/google-gemini.list)
+
+2026-12-22 对照 [MetaCubeX 的 Anthropic 列表](https://github.com/MetaCubeX/meta-rules-dat/blob/72a5474a02fc0877e3471fb9fe37c6c9ddc012cd/geo/geosite/anthropic.list)，补充 `ant.dev`、`anthropic.team`、`antspace.dev`、`claude.app`、`claude.new`、`claude.site` 和 `claudepages.dev`。上游分类仅作为分流依据，未逐一核实域名所有权。
+
+[Claude Desktop 网络要求](https://code.claude.com/docs/en/desktop) 列出了 `claude.app` 和登录验证所需的 `hcaptcha.com` 及其子域名。两者均按后缀匹配。其他网站调用 hCaptcha 时，验证请求也会跟随“AI 服务”，可能与网站本身的出口不同。`challenges.cloudflare.com` 已有精确规则，保持不变。
 
 根据 [OpenAI 官方网络建议](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps) 补充 WorkOS、验证、静态资源等具体主机；保留 [Colab 官方入口](https://colab.research.google.com/) 的精确匹配，替代原规则中的 `colab` 关键词。
 

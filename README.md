@@ -60,7 +60,7 @@ Stash 的服务策略可选直连、节点选择或地区组。香港、台湾�
 | [CustomReject.list](Clash/CustomReject.list) | 拒绝，独立于通用广告开关 | 两端 |
 | [HKBank.list](Clash/HKBank.list) | 香港银行 | 两端 |
 | [Tailscale.list](Clash/Tailscale.list) | Tailscale 网段 | Shadowrocket |
-| [CustomAI.list](Clash/CustomAI.list) | AI 服务及依赖域名 | Stash |
+| [CustomAI.list](Clash/CustomAI.list) | AI 服务及共享依赖（含 hCaptcha） | Stash |
 
 ## 连接检测
 

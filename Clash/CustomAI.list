@@ -3,7 +3,9 @@
 # Derived from MetaCubeX/meta-rules-dat contributors; their copyrights are retained.
 # Modified by obitoquilt on 2026-10-09: curate domains, narrow shared hosts,
 # omit unverified aliases and shared LiveKit namespaces, add official dependencies.
-# MetaCubeX data commit: ad2798bba7340c09298f364bebedebbfa4398f5b
+# Updated 2026-12-22: add seven Claude suffixes and shared hCaptcha verification.
+# Anthropic update: 72a5474a02fc0877e3471fb9fe37c6c9ddc012cd
+# Base MetaCubeX data commit: ad2798bba7340c09298f364bebedebbfa4398f5b
 # Sources and maintenance: ../docs/ai-rule-sources.md
 # License and absence of warranty: LICENSE.CustomAI
 
@@ -44,14 +46,24 @@ DOMAIN,workos.imgix.net
 
 # Anthropic / Claude
 DOMAIN,servd-anthropic-website.b-cdn.net
+DOMAIN-SUFFIX,ant.dev
 DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,antspace.dev
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.app
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claude.site
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudepages.dev
 DOMAIN-SUFFIX,claudeusercontent.com
+
+# Shared login verification (also used by non-AI sites)
+DOMAIN-SUFFIX,hcaptcha.com
 
 # Google AI / Gemini / AI Studio / NotebookLM and related tools
 DOMAIN,ai.google.dev
